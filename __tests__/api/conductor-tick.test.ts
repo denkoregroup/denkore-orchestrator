@@ -11,6 +11,7 @@ import { GitHubActionsRunner } from "@/lib/step-runner/github-actions";
 import { sign, SIGNATURE_HEADER } from "@/lib/webhooks/signature";
 import { EXAMPLE_REGISTRY_DIR } from "@/test-utils/registry";
 import { quietWatchdog } from "@/test-utils/watchdog";
+import { acceptDispatch } from "@/test-utils/step-runner";
 
 const SECRET = "test-secret-not-real";
 
@@ -27,7 +28,7 @@ async function memoryTick() {
     store,
     now: store.now,
     registryEntry: async (id) => registry.get(id),
-    runnerFor: ({ attempt, entry }) => new GitHubActionsRunner({ repo: entry.repo, workflow: "step.yml", attempt }),
+    runnerFor: ({ attempt, entry }) => new GitHubActionsRunner({ repo: entry.repo, workflow: "step.yml", attempt, send: acceptDispatch }),
   };
   const advanced: string[] = [];
   const handler = createTickHandler({

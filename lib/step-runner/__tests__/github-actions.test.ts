@@ -4,7 +4,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { parseRegistryEntry } from "@/lib/registry";
-import { GitHubActionsRunner, stepOutputSchema, type StepInput } from "..";
+import { GitHubActionsRunner, stepOutputSchema, type DispatchRequest, type StepInput } from "..";
 import { EXAMPLE_REGISTRY_DIR } from "@/test-utils/registry";
 
 async function input(): Promise<StepInput> {
@@ -22,20 +22,41 @@ async function input(): Promise<StepInput> {
   };
 }
 
-describe("GitHubActionsRunner (stub)", () => {
-  it("builds a workflow_dispatch request and returns a step key", async () => {
-    const runner = new GitHubActionsRunner({ repo: "denkoregroup/agents", workflow: "step.yml" });
+describe("GitHubActionsRunner", () => {
+  it("sends a workflow_dispatch request for the repo and returns a step key", async () => {
+    const sent: Array<{ repo: string; request: DispatchRequest }> = [];
+    const runner = new GitHubActionsRunner({
+      repo: "denkoregroup/agents",
+      workflow: "step.yml",
+      send: async (repo, request) => void sent.push({ repo, request }),
+    });
     const dispatch = await runner.dispatch(await input());
     expect(dispatch.stepKey).toBe("6f1c2b9e-4a3d-4c1e-9b7a-2d5e8f0a1b3c:spec:1");
     expect(runner.dispatched).toHaveLength(1);
     expect(runner.dispatched[0].url).toBe(
       "https://api.github.com/repos/denkoregroup/agents/actions/workflows/step.yml/dispatches",
     );
+    expect(sent.map((s) => s.repo)).toEqual(["denkoregroup/agents"]);
+    expect(sent[0].request).toBe(runner.dispatched[0]);
   });
 
-  it("rejects invalid input", async () => {
-    const runner = new GitHubActionsRunner({ repo: "denkoregroup/agents", workflow: "step.yml" });
+  it("fails the dispatch, recording nothing, when GitHub refuses it", async () => {
+    const runner = new GitHubActionsRunner({
+      repo: "denkoregroup/agents",
+      workflow: "step.yml",
+      send: async () => {
+        throw new Error("GitHub refused the dispatch (403)");
+      },
+    });
+    await expect(runner.dispatch(await input())).rejects.toThrow("refused");
+    expect(runner.dispatched).toHaveLength(0);
+  });
+
+  it("rejects invalid input without sending", async () => {
+    const send = jest.fn();
+    const runner = new GitHubActionsRunner({ repo: "denkoregroup/agents", workflow: "step.yml", send });
     await expect(runner.dispatch({ ...(await input()), maxTurns: 0 })).rejects.toThrow();
+    expect(send).not.toHaveBeenCalled();
   });
 });
 

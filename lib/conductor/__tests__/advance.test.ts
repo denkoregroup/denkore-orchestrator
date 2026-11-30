@@ -14,6 +14,7 @@ import { DEFAULT_MODEL } from "../defaults";
 import { LIMITS } from "../limits";
 import { MemoryConductorStore } from "../memory-store";
 import { EXAMPLE_REGISTRY_DIR } from "@/test-utils/registry";
+import { acceptDispatch } from "@/test-utils/step-runner";
 
 let registry: Map<string, RegistryEntry>;
 beforeAll(async () => {
@@ -30,7 +31,7 @@ function setup(options: { runnerThrows?: boolean } = {}) {
     now: store.now,
     registryEntry: async (id) => registry.get(id),
     runnerFor: ({ attempt, entry }) => {
-      const runner = new GitHubActionsRunner({ repo: entry.repo, workflow: "step.yml", attempt });
+      const runner = new GitHubActionsRunner({ repo: entry.repo, workflow: "step.yml", attempt, send: acceptDispatch });
       return {
         name: runner.name,
         dispatch: async (input) => {

@@ -20,6 +20,7 @@ import { sign, SIGNATURE_HEADER } from "@/lib/webhooks/signature";
 import { createStepCompleteHandler } from "@/lib/webhooks/step-complete";
 import { EXAMPLE_REGISTRY_DIR } from "@/test-utils/registry";
 import { quietWatchdog } from "@/test-utils/watchdog";
+import { acceptDispatch } from "@/test-utils/step-runner";
 
 const SECRET = "test-secret-not-real";
 
@@ -30,7 +31,7 @@ it("a run whose build step never completes times out, retries, then escalates", 
     store,
     now: store.now,
     registryEntry: async (id) => registry.get(id),
-    runnerFor: ({ attempt, entry }) => new GitHubActionsRunner({ repo: entry.repo, workflow: "step.yml", attempt }),
+    runnerFor: ({ attempt, entry }) => new GitHubActionsRunner({ repo: entry.repo, workflow: "step.yml", attempt, send: acceptDispatch }),
   };
   const advance = (runId: string) => advanceRun(runId, deps);
 
