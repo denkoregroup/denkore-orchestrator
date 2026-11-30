@@ -18,6 +18,7 @@ import { loadRegistry } from "@/lib/registry/loader";
 import { GitHubActionsRunner } from "@/lib/step-runner/github-actions";
 import { EXAMPLE_REGISTRY_DIR } from "@/test-utils/registry";
 import { quietWatchdog } from "@/test-utils/watchdog";
+import { acceptDispatch } from "@/test-utils/step-runner";
 
 jest.setTimeout(30_000);
 
@@ -70,7 +71,7 @@ async function conductor() {
     store,
     now: store.now,
     registryEntry: async (id) => registry.get(id),
-    runnerFor: ({ attempt, entry }) => new GitHubActionsRunner({ repo: entry.repo, workflow: "step.yml", attempt }),
+    runnerFor: ({ attempt, entry }) => new GitHubActionsRunner({ repo: entry.repo, workflow: "step.yml", attempt, send: acceptDispatch }),
   };
   // A run whose build step was dispatched and never reported back.
   const runId = store.addRun({ state: "build_test" });

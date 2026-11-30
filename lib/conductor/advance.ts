@@ -11,7 +11,7 @@ import type { ConductorAction, RunSnapshot } from "./types";
 
 export interface ConductorDeps {
   store: ConductorStore;
-  /** A runner for one dispatch. The stub runner derives the step key from `attempt`. */
+  /** A runner for one dispatch. The runner derives the step key from `attempt`. */
   runnerFor: (input: { attempt: number; entry: RegistryEntry }) => StepRunner;
   registryEntry: (registryId: string) => Promise<RegistryEntry | undefined>;
   /** ISO timestamp. One clock for state changes and dispatches keeps "since entering this state" comparable. */
