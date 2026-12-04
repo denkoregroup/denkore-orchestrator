@@ -9,15 +9,15 @@ import { LIMITS } from "./limits";
  */
 
 /**
- * PLACEHOLDERS. Review these allowlists before any real runner is connected:
- * they decide what an agent may run on a real repository.
+ * What an agent may run on a real repository. v1 runs Build and Verify; the
+ * other steps' lists have not been reviewed for a real runner.
  */
 const READ_WRITE = ["Read", "Grep", "Glob", "Write", "Edit"];
 export const TOOL_ALLOWLISTS: Readonly<Record<StepName, readonly string[]>> = {
   spec: READ_WRITE,
   design: READ_WRITE,
-  build_test: [...READ_WRITE, "Bash(pnpm *)", "Bash(git *)"],
-  verify: ["Read", "Grep", "Glob", "Bash(pnpm *)"],
+  build_test: [...READ_WRITE, "Bash(pnpm *)", "Bash(git *)", "Bash(gh pr create *)", "Bash(gh pr list *)"],
+  verify: ["Read", "Grep", "Glob", "Bash(pnpm *)", "Bash(git diff *)", "Bash(git log *)"],
   deploy: ["Read", "Bash(gh pr view *)"],
   post_deploy_check: ["Read", "Bash(gh pr view *)"],
 };
