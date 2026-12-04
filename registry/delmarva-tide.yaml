@@ -1,0 +1,29 @@
+# Delmarva Tide: coastal events and marine conditions, Lewes to Ocean City. Registered
+# Dec 4, 2026. Not built or deployed yet, so no audits block. Roadmap: repo issue #1.
+id: delmarva-tide
+repo: denkoregroup/delmarva-tide
+gateTier: app
+hosting:
+  provider: vercel
+stack:
+  - nextjs
+  - supabase
+design:
+  system: denkore-premium
+integrations: []
+phase: discovery
+tracker:
+  provider: github
+  project: denkoregroup/delmarva-tide
+backlog: docs/backlog.md
+constraints:
+  - No invented events or details about real businesses.
+  - A business's events stay hidden until it gives permission.
+  - No paid or featured placement.
+gates:
+  oneTap:
+    - spec
+    - design
+  prReview:
+    - release
+criticalFlowsPath: tests/critical-flows

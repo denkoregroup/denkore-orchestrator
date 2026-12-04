@@ -86,11 +86,12 @@ describe("registry audits block", () => {
 });
 
 describe("the registry (registry/*.yaml)", () => {
-  it("audits exactly denkore.com, ggrmusic.com and dclarkdev.com", async () => {
+  it("audits exactly denkore.com, ggrmusic.com, dclarkdev.com and Sussex Nightlife", async () => {
     const audited = [...(await loadRegistry()).values()].filter((e) => e.audits);
-    expect(audited.map((e) => e.id).sort()).toEqual(["dclarkdev-com", "denkore-com", "ggrmusic-com"]);
+    expect(audited.map((e) => e.id).sort()).toEqual(["dclarkdev-com", "denkore-com", "ggrmusic-com", "sussexnightlife"]);
     expect(audited.map((e) => new URL(e.audits!.url).host).sort()).toEqual([
       "dclarkdev.com",
+      "sussexnightlife.vercel.app",
       "www.denkore.com",
       "www.ggrmusic.com",
     ]);

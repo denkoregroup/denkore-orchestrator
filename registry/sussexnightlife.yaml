@@ -1,0 +1,32 @@
+# Sussex Nightlife: events site for Sussex County. Registered Dec 4, 2026. The deployed
+# site still shows sample data, so audit results describe the build, not real listings.
+id: sussexnightlife
+repo: denkoregroup/sussexnightlife
+gateTier: app
+hosting:
+  provider: vercel
+  project: sussexnightlife
+stack:
+  - nextjs
+  - supabase
+design:
+  system: sussexnightlife
+integrations: []
+phase: build
+tracker:
+  provider: github
+  project: denkoregroup/sussexnightlife
+backlog: docs/backlog.md
+constraints:
+  - No invented events or details about real businesses.
+  - A business's events stay hidden until it gives permission.
+  - No paid or featured placement.
+gates:
+  oneTap:
+    - spec
+    - design
+  prReview:
+    - release
+criticalFlowsPath: tests/critical-flows
+audits:
+  url: https://sussexnightlife.vercel.app
