@@ -66,7 +66,6 @@ export class GitHubActionsRunner implements StepRunner {
           branch: input.branch,
           model: input.model,
           max_turns: String(input.maxTurns),
-          timeout_seconds: String(input.timeoutSeconds),
           tool_allowlist: input.toolAllowlist.join(","),
           registry_id: input.registryEntry.id,
           task: input.task,
