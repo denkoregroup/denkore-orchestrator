@@ -40,6 +40,16 @@ describe("GitHubActionsRunner", () => {
     expect(sent[0].request).toBe(runner.dispatched[0]);
   });
 
+  // GitHub refuses a workflow_dispatch that carries an input the caller workflow doesn't declare.
+  it("sends exactly the inputs the caller workflow declares", async () => {
+    const runner = new GitHubActionsRunner({ repo: "denkoregroup/agents", workflow: "step.yml", send: async () => {} });
+    await runner.dispatch(await input());
+    const { inputs } = runner.dispatched[0].body as { inputs: Record<string, string> };
+    expect(Object.keys(inputs).sort()).toEqual(
+      ["branch", "max_turns", "model", "registry_id", "run_id", "step", "step_key", "task", "tool_allowlist"],
+    );
+  });
+
   it("fails the dispatch, recording nothing, when GitHub refuses it", async () => {
     const runner = new GitHubActionsRunner({
       repo: "denkoregroup/agents",
