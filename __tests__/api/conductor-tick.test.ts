@@ -194,19 +194,20 @@ describe("POST /api/conductor/tick (route)", () => {
     expect(res.status).toBe(200);
     expect(listActiveRunIds).toHaveBeenCalledWith(LIMITS.tickBatchSize);
     expect(advance).toHaveBeenCalledWith("run-1");
-    expect((await res.json()).watchdog.unsynced).toEqual(["dclarkdev-com", "denkore-com", "ggrmusic-com"]);
+    expect((await res.json()).watchdog.unsynced).toEqual(["dclarkdev-com", "denkore-com", "ggrmusic-com", "sussexnightlife"]);
     expect(error).toHaveBeenCalledWith(expect.stringContaining("run pnpm registry:sync"));
     error.mockRestore();
   });
 
   it("runs the site watchdog for the registered sites, and puts its result in the answer", async () => {
     listActiveRunIds.mockResolvedValue([]);
-    // Three sites registered; one has had a report this minute, one never has (registered long ago), one is 3 days stale.
+    // Four sites registered; one has had a report this minute, one never has (registered long ago), one is 3 days stale.
     const now = Date.now();
     watchedSites.mockResolvedValue([
       { registryId: "dclarkdev-com", registeredAt: new Date(now - 30 * 864e5).toISOString(), lastReportAt: new Date(now - 60e3).toISOString() },
       { registryId: "denkore-com", registeredAt: new Date(now - 30 * 864e5).toISOString(), lastReportAt: null },
       { registryId: "ggrmusic-com", registeredAt: new Date(now - 30 * 864e5).toISOString(), lastReportAt: new Date(now - 3 * 864e5).toISOString() },
+      { registryId: "sussexnightlife", registeredAt: new Date(now - 30 * 864e5).toISOString(), lastReportAt: new Date(now - 60e3).toISOString() },
     ]);
     jest.resetModules();
     // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -214,9 +215,9 @@ describe("POST /api/conductor/tick (route)", () => {
     const res = await POST(request("{}", sign("{}", SECRET)));
     expect(res.status).toBe(200);
     // The registered sites are the registry entries with an audits block.
-    expect(watchedSites).toHaveBeenCalledWith(["dclarkdev-com", "denkore-com", "ggrmusic-com"]);
+    expect(watchedSites).toHaveBeenCalledWith(["dclarkdev-com", "denkore-com", "ggrmusic-com", "sussexnightlife"]);
     expect((await res.json()).watchdog).toMatchObject({
-      sitesChecked: 3,
+      sitesChecked: 4,
       overdue: ["denkore-com", "ggrmusic-com"],
       unsynced: [],
     });
