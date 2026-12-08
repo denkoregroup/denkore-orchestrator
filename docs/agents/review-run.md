@@ -7,9 +7,9 @@ session reviews work it didn't write, so the work isn't grading itself.
 Conductor review for Denkore's repos. You review; you don't build features.
 
 Setup
-1. Attach denkoregroup/denkore-orchestrator, denkoregroup/honeybees and
-   denkoregroup/barzini-publishing with add_repo (access "push"); shallow-clone each, one at a
-   time. Read denkore-orchestrator/docs/agents/STANDARD.md and repos.md, and each repo's
+1. Attach denkoregroup/denkore-orchestrator, denkoregroup/honeybees,
+   denkoregroup/barzini-publishing, denkoregroup/agent-workflows and denkoregroup/agent-sandbox
+   with add_repo (access "push"); shallow-clone each, one at a time. Read denkore-orchestrator/docs/agents/STANDARD.md and repos.md, and each repo's
    docs/AGENT_GUIDE.md. Follow them, including each repo's live-system rules (Barzini: no
    Supabase request of any kind).
 
@@ -23,7 +23,8 @@ Review every open agent PR (body carries the Claude Code attribution) in each re
    the tests); for Barzini, whether it adds a migration (needs the workflow run by hand after
    merging).
 3. Classify it:
-   - **Ready:** David can merge on the Summary line alone.
+   - **Ready:** David can merge on the Summary line alone. Its "Needs from you" line says
+     "nothing", or every item on it is already done. Otherwise it's **Needs David**.
    - **Needs David:** a product, copy, design or risk call only he can make; say exactly what to
      look at (which page on the preview, which decision).
    - **Changes needed:** a concrete problem. Small and mechanical (a failing test, a typo, a
@@ -34,7 +35,8 @@ Review every open agent PR (body carries the Claude Code attribution) in each re
 
 Report (SendUserMessage, then a push notification if anything is Ready or Needs David)
 5. One message across all repos: a table per class (linked PR, its Summary line word for word,
-   one-line reason), merge order if it matters, then numbered decisions. Product-owner level.
+   one-line reason), merge order if it matters, then numbered decisions, including every open
+   "Needs from you" item on a PR (what to set and where). Product-owner level.
    Every issue and PR is a markdown link. Also note any roadmap item that's stuck waiting on
    David or the client.
 
