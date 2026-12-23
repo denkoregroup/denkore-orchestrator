@@ -18,6 +18,7 @@ const base: WaitingPull = {
   conflicts: false,
   stage: "ready",
   summary: "Adds an agent guide so every session follows the same rules. Docs only, no risk to the site.",
+  issue: null,
 };
 
 describe("WaitingBoard", () => {
@@ -52,6 +53,14 @@ describe("WaitingBoard", () => {
     expect(within(fix).getByText("Checks failing")).toBeVisible();
 
     expect(screen.getByRole("region", { name: "Checks still running (1)" })).toBeVisible();
+  });
+
+  it("links the issue a PR is part of, and shows nothing when it names none", () => {
+    const pulls: WaitingPull[] = [{ ...base, issue: 12 }, { ...base, number: 62, url: "https://github.com/denkoregroup/honeybees/pull/62" }];
+    render(<WaitingBoard data={{ configured: true, pulls, unreadable: [], notShared: [], projectCount: 6 }} />);
+    const issue = screen.getByRole("link", { name: "Issue #12" });
+    expect(issue).toHaveAttribute("href", "https://github.com/denkoregroup/honeybees/issues/12");
+    expect(screen.getAllByRole("link", { name: /^Issue #/ })).toHaveLength(1);
   });
 
   it("shows conflicts, and lists other people's PRs separately", () => {
@@ -155,10 +164,10 @@ describe("WaitingBoard", () => {
 
       const ready = screen.getByRole("region", { name: "Ready to merge (2)" });
       expect(within(ready).getAllByRole("link").map((l) => [l.textContent, l.getAttribute("href")])).toEqual([
-        ["honeybees #1", "https://github.com/denkoregroup/honeybees/pull/1"],
-        ["honeybees #4", "https://github.com/denkoregroup/honeybees/pull/4"],
+        ["#1 PR 1", "https://github.com/denkoregroup/honeybees/pull/1"],
+        ["#4 PR 4", "https://github.com/denkoregroup/honeybees/pull/4"],
       ]);
-      expect(within(ready).queryByRole("listitem")).toBeNull();
+      expect(within(ready).getAllByRole("listitem")).toHaveLength(2);
 
       // #5 has no verdict, so it shows by its GitHub state.
       expect(within(screen.getByRole("region", { name: "Ready for your yes (1)" })).getByRole("link", { name: "#5 PR 5" })).toBeVisible();

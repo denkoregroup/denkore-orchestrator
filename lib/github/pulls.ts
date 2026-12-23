@@ -31,6 +31,8 @@ export interface PullSummary {
   stage: PullStage;
   /** The "Summary:" line from the PR body, or null when it has none. */
   summary: string | null;
+  /** The issue the PR body says it is part of or closes ("Part of #12", "Closes [#12 ..."), or null. */
+  issue: number | null;
 }
 
 export interface RepoPulls {
@@ -64,6 +66,12 @@ export function summaryOf(body: string | null): string | null {
     .trim();
   if (!text) return null;
   return text.length > SUMMARY_MAX ? `${text.slice(0, SUMMARY_MAX - 1).trimEnd()}…` : text;
+}
+
+/** The issue a PR body names after "Part of", "Closes", "Fixes" or "Resolves"; null when it names none. */
+export function linkedIssueOf(body: string | null): number | null {
+  const match = (body ?? "").match(/\b(?:part of|closes|fixes|resolves)\s+\[?#([1-9]\d{0,6})(?!\w)/i);
+  return match ? Number(match[1]) : null;
 }
 
 interface CheckRun {
@@ -149,6 +157,7 @@ async function summarizePull(fetchFn: FetchFn, token: string, repo: string, pull
     conflicts,
     stage: stageOf(checks, conflicts),
     summary: summaryOf(pull.body),
+    issue: linkedIssueOf(pull.body),
   };
 }
 

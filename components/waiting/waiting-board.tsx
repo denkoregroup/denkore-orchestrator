@@ -37,6 +37,21 @@ const SECTIONS = [
   { stage: "checks_running", title: "Checks still running", hint: "Look again in a few minutes." },
 ] as const;
 
+/** The issue a PR is part of, linked in the PR's own repo. Nothing when the PR names none. */
+function IssueLink({ pull }: { pull: WaitingPull }) {
+  if (pull.issue === null) return null;
+  return (
+    <a
+      href={`https://github.com/${pull.repo}/issues/${pull.issue}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-block py-2 text-sm font-medium text-accent hover:underline"
+    >
+      Issue #{pull.issue}
+    </a>
+  );
+}
+
 function PullCard({ pull, verdict }: { pull: WaitingPull; verdict?: PullVerdict }) {
   return (
     <li className="surface-card space-y-2 p-4">
@@ -65,6 +80,7 @@ function PullCard({ pull, verdict }: { pull: WaitingPull; verdict?: PullVerdict 
       ) : (
         pull.byAgent && <p className="text-sm text-muted">No summary in this pull request yet.</p>
       )}
+      <IssueLink pull={pull} />
       <ul className="flex flex-wrap gap-2 text-xs" aria-label="Status">
         <li className={`rounded border px-1.5 py-0.5 ${pull.checks === "failing" ? "border-accent font-semibold text-accent" : "border-border"}`}>
           {CHECKS_LABEL[pull.checks]}
@@ -147,20 +163,22 @@ export function WaitingBoard({ data, verdicts = {} }: { data: WaitingData; verdi
         );
       })}
       {readyToMerge.length > 0 && (
-        <section aria-labelledby="waiting-ready-to-merge" className="surface-card p-4">
+        <section aria-labelledby="waiting-ready-to-merge" className="surface-card space-y-2 p-4">
           <h2 id="waiting-ready-to-merge" className="font-semibold">
             Ready to merge ({readyToMerge.length})
           </h2>
-          <p className="break-words text-sm">
-            {readyToMerge.map(([p], i) => (
-              <span key={`${p.repo}#${p.number}`}>
-                {i > 0 && <span className="text-muted"> · </span>}
+          <ul className="space-y-3">
+            {readyToMerge.map(([p]) => (
+              <li key={`${p.repo}#${p.number}`} className="break-words text-sm">
+                <span className="text-muted">{p.project} · </span>
                 <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-block py-2 font-medium text-accent hover:underline">
-                  {p.project} #{p.number}
+                  #{p.number} {p.title}
                 </a>
-              </span>
+                {p.summary && <p>{p.summary}</p>}
+                <IssueLink pull={p} />
+              </li>
             ))}
-          </p>
+          </ul>
         </section>
       )}
       {SECTIONS.map(({ stage, title, hint }) => {
