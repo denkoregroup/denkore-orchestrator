@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  */
-import { listOpenPulls, listRepoPulls, stageOf, summarizeChecks, summaryOf } from "../pulls";
+import { linkedIssueOf, listOpenPulls, listRepoPulls, stageOf, summarizeChecks, summaryOf } from "../pulls";
 
 type Routes = Record<string, { status?: number; body: unknown }>;
 
@@ -48,6 +48,22 @@ describe("stageOf", () => {
     expect(stageOf("running", null)).toBe("checks_running");
     expect(stageOf("passing", null)).toBe("ready");
     expect(stageOf("none", false)).toBe("ready");
+  });
+});
+
+describe("linkedIssueOf", () => {
+  it.each([
+    ["Part of #102", 102],
+    ["Closes #7", 7],
+    ["Part of [#102 Turn the dashboard home into a leadership summary](https://github.com/o/r/issues/102)", 102],
+    ["fixes #9.", 9],
+    ["Resolves #15\nand more", 15],
+  ])("reads the issue from %j", (body, issue) => {
+    expect(linkedIssueOf(body)).toBe(issue);
+  });
+
+  it.each([null, "", "No issue named here", "See #12 for background", "Part of #0", "Part of #12abc"])("finds none in %j", (body) => {
+    expect(linkedIssueOf(body)).toBeNull();
   });
 });
 
