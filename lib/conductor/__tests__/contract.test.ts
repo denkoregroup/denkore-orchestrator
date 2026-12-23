@@ -21,6 +21,9 @@ describe("agent contract", () => {
       expect.arrayContaining(["Read", "Grep", "Glob", "Write", "Edit", "Bash(pnpm *)", "Bash(git *)"]),
     );
     expect(TOOL_ALLOWLISTS.verify).not.toContain("Write");
+    // Build opens and lists its pull request; Verify reads the change it is checking.
+    expect(TOOL_ALLOWLISTS.build_test).toEqual(expect.arrayContaining(["Bash(gh pr create *)", "Bash(gh pr list *)"]));
+    expect(TOOL_ALLOWLISTS.verify).toEqual(expect.arrayContaining(["Bash(git diff *)", "Bash(git log *)"]));
   });
 
   it.each([...STEP_NAMES])("builds a valid step input for %s", async (step) => {
