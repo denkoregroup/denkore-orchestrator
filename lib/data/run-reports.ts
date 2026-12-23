@@ -10,6 +10,12 @@ import { parseRows, queryError } from "./rows";
 /** Reports older than this are left off the Waiting on you page. */
 export const RUN_REPORT_WINDOW_DAYS = 7;
 const MAX_ROWS = 100;
+/**
+ * Review reports read for verdicts. A review sends about one report per repo with open PRs, twice a
+ * day, so this reaches back roughly a month. The newest verdict per PR wins, and the page uses it
+ * only while the PR's head is the commit that was reviewed, so age alone never hides one.
+ */
+const MAX_REVIEW_ROWS = 300;
 /** The Conductor review's reports; the repo runs' reports are every other mode. */
 const REVIEW_MODE = "review";
 
@@ -82,21 +88,19 @@ export async function getLatestRunReports(now: Date = new Date()): Promise<Lates
 }
 
 /**
- * The newest Conductor review verdict on each PR from the last week. A PR the newest review
- * didn't cover keeps its verdict from an earlier one, which the page uses only while the PR's
- * head is the commit that was reviewed.
+ * The newest Conductor review verdict on each PR, whatever its age. A PR the newest review didn't
+ * cover keeps its verdict from an earlier one, which the page uses only while the PR's head is the
+ * commit that was reviewed.
  */
-export async function getPullVerdicts(now: Date = new Date()): Promise<PullVerdicts> {
+export async function getPullVerdicts(): Promise<PullVerdicts> {
   await requireOwner();
-  const since = new Date(now.getTime() - RUN_REPORT_WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();
   const db = await createClient();
   const { data, error } = await db
     .from("run_reports")
     .select("id, registry_id, received_at, report")
     .eq("mode", REVIEW_MODE)
-    .gte("started_at", since)
     .order("started_at", { ascending: false })
-    .limit(MAX_ROWS);
+    .limit(MAX_REVIEW_ROWS);
   if (error) throw queryError("getPullVerdicts", error);
 
   const verdicts: PullVerdicts = {};
