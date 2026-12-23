@@ -6,7 +6,7 @@ append-only audit log. Single user: only `DENKORE_OWNER_USER_ID` can sign in.
 
 ## Run locally
 
-Needs Node 22+ and pnpm.
+Needs Node 24 and pnpm.
 
 ```sh
 pnpm install
