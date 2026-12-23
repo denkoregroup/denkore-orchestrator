@@ -131,17 +131,27 @@ describe("getNewestRunReport", () => {
 describe("getPullVerdicts", () => {
   it("checks the owner before reading anything", async () => {
     requireOwner.mockRejectedValueOnce(new Error("NEXT_REDIRECT"));
-    await expect(getPullVerdicts(NOW)).rejects.toThrow("NEXT_REDIRECT");
+    await expect(getPullVerdicts()).rejects.toThrow("NEXT_REDIRECT");
     expect(createClient).not.toHaveBeenCalled();
   });
 
-  it("reads only the review reports from the last week, newest first", async () => {
+  it("reads the review reports newest first, with no age cutoff", async () => {
     const fake = withRows([]);
-    expect(await getPullVerdicts(NOW)).toEqual({});
+    expect(await getPullVerdicts()).toEqual({});
     const q = fake.queries[0];
     expect(argsOf(q, "eq")).toEqual(["mode", "review"]);
-    expect(argsOf(q, "gte")).toEqual(["started_at", "2026-11-17T20:00:00.000Z"]);
+    expect(argsOf(q, "gte")).toBeUndefined();
     expect(argsOf(q, "order")).toEqual(["started_at", { ascending: false }]);
+    expect(argsOf(q, "limit")).toEqual([300]);
+  });
+
+  it("keeps a verdict from a review ten days old, which the old one-week window dropped", async () => {
+    const old = reviewReport({ startedAt: "2026-11-14T12:37:00.000Z", finishedAt: "2026-11-14T12:50:00.000Z" });
+    withRows([row(old)]);
+    expect(await getPullVerdicts()).toEqual({
+      "denkoregroup/honeybees#51": { verdict: "ready", headSha: REVIEWED_SHA, reviewedAt: old.finishedAt },
+      "denkoregroup/honeybees#52": { ...old.pulls[1].review, reviewedAt: old.finishedAt },
+    });
   });
 
   it("keeps the newest verdict on each PR, keyed by repo and number, with when it was given", async () => {
@@ -153,7 +163,7 @@ describe("getPullVerdicts", () => {
       pulls: [{ ...reviewReport().pulls[0], number: 120, review: { verdict: "changes-needed", reason: "A test fails", headSha: REVIEWED_SHA } }],
     });
     withRows([row(newer), row(barzini), row(older)]);
-    expect(await getPullVerdicts(NOW)).toEqual({
+    expect(await getPullVerdicts()).toEqual({
       "denkoregroup/honeybees#51": { verdict: "ready", headSha: REVIEWED_SHA, reviewedAt: newer.finishedAt },
       "denkoregroup/honeybees#52": { ...older.pulls[1].review, reviewedAt: older.finishedAt },
       "denkoregroup/barzini-publishing#120": { verdict: "changes-needed", reason: "A test fails", headSha: REVIEWED_SHA, reviewedAt: barzini.finishedAt },
