@@ -60,6 +60,12 @@ says who owns it: a dedicated session or the conductor's scheduled run.
   (for example "Adds the shipping page. Low risk: a new page, nothing existing changes."). No
   jargon, file names or links. The Waiting on you page shows it under the PR, and reports to
   David reuse it word for word.
+- **Every PR body has a `**Needs from you:** ` line right after the Summary.** It lists, one plain
+  item each, what David must do outside the code for the PR to work: a secret, a variable, a
+  setting in a live system, and where to set it. If there is nothing, it says "nothing". Reports
+  to David turn each item into a numbered decision, and a PR isn't called ready while one is
+  open. (Added after a PR that needed a repo secret said so only in its body, and the need was
+  missed for days.)
 - **Every PR body covers** the changes, assumptions, tests, what remains and **what was not
   verified.**
 - **Ask before any change in a live system:** Shopify admin, Vercel settings, DNS, a database. A

@@ -48,8 +48,9 @@ Work
 Report (SendUserMessage; no push notification unless the run is blocked: the Conductor review
 run that follows reviews the PRs and notifies David)
 10. A table of PRs (linked number, its Summary line word for word, CI, ready?), three notes or
-   fewer, numbered decisions. Every PR you open starts with a Summary line (STANDARD.md); add one
-   to any open agent PR that lacks it.
+   fewer, numbered decisions. Every PR you open starts with a Summary line and then a "Needs from
+   you" line (STANDARD.md); add either to any open agent PR that lacks it. Each open "Needs from
+   you" item is a numbered decision, and that PR is not "ready" until it's done.
    Product-owner level. Every issue and PR is a markdown link.
 11. Send the same report to the app, so it shows on the Waiting on you page. Write it as one
     JSON object to /tmp/run-report.json (fields below), then start the Run report workflow:

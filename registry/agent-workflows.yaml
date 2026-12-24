@@ -1,0 +1,27 @@
+# Shared agent workflows: the one workflow every project's agent step calls, so a change
+# here reaches every repo that pins it. Registered Dec 8, 2026 so the Conductor sees its
+# pull requests. Private repo. Infra tier: it holds how agents get their credentials.
+id: agent-workflows
+repo: denkoregroup/agent-workflows
+gateTier: infra
+hosting:
+  provider: none
+stack:
+  - github-actions
+design:
+  system: none
+integrations: []
+phase: build
+tracker:
+  provider: github
+  project: denkoregroup/agent-workflows
+backlog: README.md
+constraints:
+  - Every action is pinned to a full commit SHA; the check job fails any that isn't.
+  - Ask David before any change to the Console federation rule or org secrets and variables.
+gates:
+  oneTap:
+    - spec
+  prReview:
+    - release
+criticalFlowsPath: .github/workflows
