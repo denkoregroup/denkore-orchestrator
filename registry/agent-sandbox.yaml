@@ -1,0 +1,26 @@
+# Agent sandbox: a scratch repo where agent steps are tried before they touch a real
+# project. Registered Dec 8, 2026 so the Conductor sees its pull requests. Private repo.
+# Holds no real work and no live system.
+id: agent-sandbox
+repo: denkoregroup/agent-sandbox
+gateTier: app
+hosting:
+  provider: none
+stack:
+  - github-actions
+design:
+  system: none
+integrations: []
+phase: build
+tracker:
+  provider: github
+  project: denkoregroup/agent-sandbox
+backlog: README.md
+constraints:
+  - Test work only. Nothing here may touch a real project or a live system.
+gates:
+  oneTap:
+    - spec
+  prReview:
+    - release
+criticalFlowsPath: .github/workflows

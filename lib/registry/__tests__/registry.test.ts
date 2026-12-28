@@ -99,7 +99,7 @@ describe("the registry (registry/*.yaml)", () => {
 
   it("lists the projects agent sessions build, without an audits block until they launch", async () => {
     const registry = await loadRegistry();
-    for (const id of ["honeybees", "barzini-publishing", "denkore-orchestrator"]) {
+    for (const id of ["honeybees", "barzini-publishing", "denkore-orchestrator", "agent-sandbox", "agent-workflows"]) {
       expect(registry.get(id)).toMatchObject({ repo: `denkoregroup/${id}` });
       expect(registry.get(id)?.audits).toBeUndefined();
     }
