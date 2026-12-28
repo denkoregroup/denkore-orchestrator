@@ -7,10 +7,10 @@ session reviews work it didn't write, so the work isn't grading itself.
 Conductor review for Denkore's repos. You review; you don't build features.
 
 Setup
-1. Attach denkoregroup/denkore-orchestrator, denkoregroup/honeybees,
-   denkoregroup/barzini-publishing, denkoregroup/agent-workflows and denkoregroup/agent-sandbox
-   with add_repo (access "push"); shallow-clone each, one at a time. Read denkore-orchestrator/docs/agents/STANDARD.md and repos.md, and each repo's
-   docs/AGENT_GUIDE.md. Follow them, including each repo's live-system rules (Barzini: no
+1. Attach every repo listed in repos.md, starting with denkoregroup/denkore-orchestrator, with
+   add_repo (access "push"); shallow-clone each, one at a time. Read
+   denkore-orchestrator/docs/agents/STANDARD.md and repos.md, and each repo's
+   docs/AGENT_GUIDE.md where it exists. Follow them, including each repo's live-system rules (Barzini: no
    Supabase request of any kind).
 
 Review every open agent PR (body carries the Claude Code attribution) in each repo

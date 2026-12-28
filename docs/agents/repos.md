@@ -13,6 +13,7 @@ name only.
 | [denkoregroup/delmarva-tide](https://github.com/denkoregroup/delmarva-tide) | David's working session; no scheduled run yet | [#1](https://github.com/denkoregroup/delmarva-tide/issues/1) | Vercel, Supabase, DNS |
 | denkoregroup/agent-workflows (private) | conductor | [orchestrator #32](https://github.com/denkoregroup/denkore-orchestrator/issues/32) | Console federation rule, org secrets and variables |
 | denkoregroup/agent-sandbox (private) | conductor | [orchestrator #32](https://github.com/denkoregroup/denkore-orchestrator/issues/32) | none (scratch repo); org secrets and variables |
+| [denkoregroup/denkore](https://github.com/denkoregroup/denkore) (denkore.com) | David's working session; no scheduled run yet | none yet | Vercel, DNS, the contact form's email setup |
 | denkoregroup/denkore-orchestrator | conductor | none yet | Supabase, Vercel, GitHub Actions secrets |
 
 A session that isn't the listed owner doesn't work in that repo. To change owners, update this

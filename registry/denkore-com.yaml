@@ -1,20 +1,21 @@
-# v1 registered site. Confirmed: the id, the audits url. Best guesses, to check before the
-# Conductor builds anything here: repo, hosting and stack. Not an example: the daily audit
+# v1 registered site. Confirmed: the id, the audits url, the repo (moved to denkoregroup Dec 28,
+# 2026), hosting and stack. Not an example: the daily audit
 # (.github/workflows/audit-schedule.yml) audits every entry with an audits block.
 id: denkore-com
-repo: dclarktech302/denkore
+repo: denkoregroup/denkore
 gateTier: app
 hosting:
-  provider: unknown
+  provider: vercel
+  project: denkore
 stack:
-  - web
+  - nextjs
 design:
   system: denkore-base
 integrations: []
 phase: maintain
 tracker:
   provider: github
-  project: dclarktech302/denkore
+  project: denkoregroup/denkore
 backlog: docs/backlog.md
 constraints:
   - Mobile-first; every flow must work at 360px width.

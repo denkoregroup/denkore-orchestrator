@@ -30,6 +30,7 @@ The PR can merge, but David should look before he does. Any of these:
 - **Live settings:** it changes a workflow, deploy settings or the environment variables an app
   reads.
 - **New dependency:** it adds a package to `package.json`.
+- **Needs from you:** its "Needs from you" line has an item David hasn't done yet (STANDARD.md).
 - **His call:** product, copy, design or risk that only David can judge, such as client-facing
   words the repo's guide doesn't already supply.
 

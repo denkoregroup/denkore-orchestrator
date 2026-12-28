@@ -1,5 +1,6 @@
 import { EtTime } from "@/components/sites/et-time";
 import { AnswerForm } from "@/components/waiting/answer-form";
+import { LinkedText } from "@/components/waiting/linked-text";
 import type { LatestRunReport } from "@/lib/data/run-reports";
 import type { RunReport } from "@/lib/run-reports/schema";
 
@@ -33,7 +34,7 @@ function DecisionCard({ latest }: { latest: LatestRunReport }) {
           const answered = latest.answers[d.number];
           return (
             <li key={d.number} className="break-words">
-              <span className="font-semibold">{d.number}.</span> {d.question}
+              <span className="font-semibold">{d.number}.</span> <LinkedText text={d.question} repo={report.repo} />
               {answered ? (
                 <p className="mt-1 text-sm">
                   <span className="font-medium">Your answer:</span> {answered.answer}
@@ -63,7 +64,9 @@ function RunCard({ report }: { report: RunReport }) {
           <EtTime iso={report.finishedAt} /> · {report.mode === "may-start" ? "could start new work" : "finish only"}
         </span>
       </div>
-      <p className="break-words">{report.summary}</p>
+      <p className="break-words">
+        <LinkedText text={report.summary} repo={report.repo} />
+      </p>
       {report.pulls.length > 0 && (
         <ul className="space-y-1 text-sm" aria-label="Pull requests in this run">
           {report.pulls.map((p) => (
@@ -73,7 +76,7 @@ function RunCard({ report }: { report: RunReport }) {
               </a>
               <span className="text-muted">
                 {" "}
-                · {p.what} · {CHECKS_LABEL[p.checks]}
+                · <LinkedText text={p.what} repo={report.repo} /> · {CHECKS_LABEL[p.checks]}
                 {p.ready ? " · ready for you" : ""}
               </span>
             </li>
@@ -84,7 +87,7 @@ function RunCard({ report }: { report: RunReport }) {
         <ul className="list-disc space-y-1 pl-5 text-sm text-muted" aria-label="Notes from this run">
           {report.notes.map((n) => (
             <li key={n} className="break-words">
-              {n}
+              <LinkedText text={n} repo={report.repo} />
             </li>
           ))}
         </ul>

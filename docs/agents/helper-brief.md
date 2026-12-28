@@ -26,7 +26,8 @@ other directories.
    `git -c push.negotiate=true push -u origin BRANCH` (on HTTP 429 wait 5s, retry once). Open the
    PR with `gh api -X POST repos/denkoregroup/REPO/pulls -f title=... -f head=BRANCH -f base=main
    -F draft=true -F body=@body.md`. The body opens with `**Summary:** ` and one or two plain
-   sentences on what the PR does for David and how risky it is (STANDARD.md). It then covers
+   sentences on what the PR does for David and how risky it is, followed by a `**Needs from you:** `
+   line (STANDARD.md). It then covers
    changes, assumptions, tests, what remains, what was not verified, and ends with the session's
    PR attribution lines. "Part of #N" unless the
    issue is fully done.

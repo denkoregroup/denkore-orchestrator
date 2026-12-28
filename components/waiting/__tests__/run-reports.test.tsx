@@ -16,6 +16,29 @@ const latest = (overrides: Parameters<typeof runReport>[0] = {}, answers: Latest
 
 beforeEach(() => answerDecisionAction.mockReset());
 
+describe("PR links in a run's text", () => {
+  it("links #N in a decision, a note and the summary to that PR in the report's repo", () => {
+    render(
+      <>
+        <RunDecisions reports={[latest({ decisions: [{ number: 1, question: "Merge #94 and #155?" }] })]} />
+        <LatestRuns reports={[latest({ summary: "Opened #51 for review.", notes: ["#52 waits on a check."] })]} />
+      </>,
+    );
+    const hrefs = (name: string) => screen.getAllByRole("link", { name }).map((l) => l.getAttribute("href"));
+    expect(hrefs("#94")).toEqual(["https://github.com/denkoregroup/honeybees/pull/94"]);
+    expect(hrefs("#155")).toEqual(["https://github.com/denkoregroup/honeybees/pull/155"]);
+    expect(hrefs("#52")).toEqual(["https://github.com/denkoregroup/honeybees/pull/52"]);
+    // #51 is also a PR row title in the run, so it shows once as a mention and once there.
+    expect(screen.getAllByRole("link", { name: "#51" })[0]).toHaveAttribute("href", "https://github.com/denkoregroup/honeybees/pull/51");
+    expect(screen.getByText(/Merge/, { selector: "li" })).toHaveTextContent("Merge #94 and #155?");
+  });
+
+  it("leaves a mention inside a longer word as plain text", () => {
+    render(<RunDecisions reports={[latest({ decisions: [{ number: 1, question: "Is C#12 or abc#7 a PR?" }] })]} />);
+    expect(screen.queryByRole("link", { name: /^#(12|7)$/ })).toBeNull();
+  });
+});
+
 describe("RunDecisions", () => {
   it("renders nothing when no run raised a decision", () => {
     const { container } = render(<RunDecisions reports={[latest({ decisions: [] })]} />);
