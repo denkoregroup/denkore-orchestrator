@@ -12,7 +12,7 @@ on them is under [To confirm](#to-confirm-before-the-first-rollout), not stated 
 
 1. **Vercel Web Analytics, page views only.** Nothing to sign up for beyond the Vercel project the site
    already has, and the numbers sit in that project's Analytics tab. No second analytics tool on a site
-   without David's say-so.
+   without David's say-so; [Google Analytics](#google-analytics-only-where-justified) says when to ask for it.
 2. **Install and place it as the quickstart says.** `pnpm i @vercel/analytics`. Next.js App Router: render
    `<Analytics />` from `@vercel/analytics/next` inside `<body>`, after the page content, in the root layout
    (`app/layout.tsx`). Pages Router: the same import in `pages/_app.tsx`, after `<Component {...pageProps} />`.
@@ -35,6 +35,28 @@ on them is under [To confirm](#to-confirm-before-the-first-rollout), not stated 
    prints a "be sure to enable Web Analytics" message in the browser console.
 7. **Don't write privacy claims.** The site's wording about cookies, tracking or privacy is the client's. An
    agent adds none until David has confirmed what Web Analytics collects (see below).
+
+## Google Analytics: only where justified
+
+David, Dec 28, 2026: a site gets Google Analytics 4 (GA4) alongside Web Analytics only where it's
+justified, not by default.
+
+It's justified when at least one of these is true:
+
+- The site runs, or is about to run, Google Ads or tagged campaigns.
+- A purchase or booking finishes off the site, where Web Analytics can't see it (a Shopify checkout,
+  for example).
+- The client wants the numbers in their own Google account.
+- On Denkore's own sites, David wants to know which outreach brings people in.
+
+The PR names which one applies, and David approves it per site. Before GA4 goes live:
+
+- The client owns the GA4 property.
+- Data retention is set to 14 months.
+- No personal information reaches Google, including in page URLs and events.
+- A privacy notice is published, in wording the client has approved (rule 7 still applies).
+- David has checked whether state privacy law asks more of the site, such as an opt-out. Delaware's
+  thresholds drop on January 1, 2027.
 
 ## The PR
 
