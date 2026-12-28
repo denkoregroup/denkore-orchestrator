@@ -70,6 +70,8 @@ says who owns it: a dedicated session or the conductor's scheduled run.
 - **Don't ask the client directly.** State the assumption, put it in the PR, let David redirect.
 - **No mock data or invented claims:** stats, reviews, shipping promises, hours, policies.
 - **No secrets, tokens or signed URLs anywhere:** code, logs, issues, PR bodies or chat.
+- **Analytics on every Vercel-hosted client site is Vercel Web Analytics, page views only,** set up as in
+  [analytics.md](analytics.md). Enabling it in Vercel is David's step.
 - **Complexity budget:** no unreachable fallbacks, no defensive code for problems that haven't
   happened; security and URL safety done properly. (Example: contact-form rate limiting was
   deferred, because an in-memory counter doesn't hold across serverless instances and no spam has
