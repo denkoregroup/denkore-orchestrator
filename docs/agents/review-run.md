@@ -19,8 +19,8 @@ Review every open agent PR (body carries the Claude Code attribution) in each re
    handling, no secrets or customer data, URL safety); the complexity budget (no unreachable
    fallbacks or speculative defensive code); tests that would fail without the change; no
    invented claims in copy; CI green (HoneyBee: our Vercel status is the one whose target_url
-   contains davids-projects); no conflict with other open PRs (merge them together locally and run
-   the tests); for Barzini, whether it adds a migration (needs the workflow run by hand after
+   contains denkoregroup; statuses from before Dec 2026 say davids-projects); no conflict with
+   other open PRs (merge them together locally and run the tests); for Barzini, whether it adds a migration (needs the workflow run by hand after
    merging).
 3. Classify it:
    - **Ready:** David can merge on the Summary line alone.
